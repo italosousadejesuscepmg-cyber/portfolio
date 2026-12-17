@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ítalo Sousa · design, web e sistemas</title>
+    <meta name="description" content="Portfólio de Ítalo Sousa: design gráfico, web design, social media, desenvolvimento de sistemas e apresentação audiovisual de sistemas." />
+    <meta name="theme-color" content="#0b0909" />
+    <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml" />
+    <!-- no dev do Vite o CSS entra pelo JS: o body espera escondido até src/estilo.js (ou 6 s, se algo falhar), e nada
+         transiciona do estilo padrão do navegador para o da página -->
+    <style>html{background:#0b0909}html:not(.com-estilo) body{visibility:hidden;animation:0s 6s forwards mostra}@keyframes mostra{to{visibility:visible}}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+    <noscript><style>body{animation:none;visibility:visible!important}</style></noscript>
+    <link rel="preload" as="image" href="/portfolio/img/italo-perfil.webp" fetchpriority="high" />
+    <script>
+      // ?reel (ou ?reel=0.75): para gravar a tela com o celular. Baixa só o branco das letras (padrão 0.82, entre 0.5 e
+      // 1) e esconde a barra de rolagem; o resto da página fica igual.
+      (function () {
+        var r = new URLSearchParams(location.search).get('reel');
+        if (r === null) return;
+        var k = Math.min(1, Math.max(0.5, parseFloat(r) || 0.82));
+        document.documentElement.classList.add('reel');
+        document.documentElement.style.setProperty('--reel', k);
+      })();
+    </script>
+    <script>
+      // "monta": os agentes constroem a página na frente de quem vê. "pronto": a página já abre montada
+      // (?pronto na URL ou movimento reduzido). Se o motion não subir em 5 s, a página aparece pronta.
+      // SEM_AGENTES = true: o site abre sempre montado, sem os cursores e sem a barra do pé (o portfólio sem o efeito).
+      (function () {
+        var SEM_AGENTES = false;
+        var r = document.documentElement;
+        var pronto = SEM_AGENTES || /[?&]pronto\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        r.classList.add('js', pronto ? 'pronto' : 'monta');
+        if (SEM_AGENTES) r.classList.add('sem-agentes');
+        if (matchMedia('(hover: none)').matches) r.classList.add('toque');
+        if (!pronto) setTimeout(function () { if (!window.__enxame) { r.classList.remove('monta'); r.classList.add('pronto'); } }, 5000);
+      })();
+    </script>
+    <script type="module" crossorigin src="/portfolio/assets/index-vUf4VlZ-.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-CN1Bduxk.css">
+  </head>
+  <body>
+    <!-- Sprite dos ícones: logos das ferramentas (Simple Icons, CC0) e ícones de interface desenhados aqui. Uso: <svg><use href="#i-python"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-python" viewBox="0 0 24 24"><title>Python</title><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></symbol>
+  <symbol id="i-typescript" viewBox="0 0 24 24"><title>TypeScript</title><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol>
+  <symbol id="i-postgresql" viewBox="0 0 24 24"><title>PostgreSQL</title><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol>
+  <symbol id="i-n8n" viewBox="0 0 24 24"><title>n8n</title><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></symbol>
+  <symbol id="i-claude" viewBox="0 0 24 24"><title>Claude</title><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+  <symbol id="i-photoshop" viewBox="0 0 24 24"><title>Photoshop</title><path fill-rule="evenodd" d="M5 1h14a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><text x="12" y="16.3" text-anchor="middle" font-family="'Manrope Variable', Manrope, sans-serif" font-weight="800" font-size="10.5" letter-spacing="-0.4">Ps</text></symbol>
+  <symbol id="i-docker" viewBox="0 0 24 24"><title>Docker</title><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol>
+  <symbol id="i-supabase" viewBox="0 0 24 24"><title>Supabase</title><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></symbol>
+  <symbol id="i-fastapi" viewBox="0 0 24 24"><title>FastAPI</title><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol>
+  <symbol id="i-redis" viewBox="0 0 24 24"><title>Redis</title><path d="M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z"/></symbol>
+  <symbol id="i-langchain" viewBox="0 0 24 24"><title>LangChain</title><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></symbol>
+  <symbol id="i-nodedotjs" viewBox="0 0 24 24"><title>Node.js</title><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <!-- interface, em traço (use com class="ico") -->
+  <symbol id="u-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="u-dir" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  <symbol id="u-baixo" viewBox="0 0 24 24"><path d="M12 4v15M6.5 13.5 12 19l5.5-5.5"/></symbol>
+  <symbol id="u-esq-v" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+  <symbol id="u-dir-v" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="u-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="u-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+  <symbol id="u-pausa" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></symbol>
+  <symbol id="u-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6L18 12Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="u-local" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="u-email" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="u-agenda" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="u-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5Z"/></symbol>
+  <symbol id="u-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></symbol>
+  <symbol id="u-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-5.6-2.5M14.6 21v-3.2c0-1 .1-1.4-.5-2 2.6-.3 5.4-1.3 5.4-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C7 2.5 6 2.8 6 2.8a4.2 4.2 0 0 0-.1 3.1A4.5 4.5 0 0 0 4.7 9c0 4.5 2.8 5.5 5.4 5.8-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="u-zap" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9.3 8.8c.2 2.6 2.4 5 5.3 5.6l1-1.2-1.7-1-.8.7c-1-.4-1.9-1.3-2.3-2.3l.7-.8-1-1.7Z"/></symbol>
+  <symbol id="u-topo" viewBox="0 0 24 24"><path d="M12 20V5M6.5 10.5 12 5l5.5 5.5"/></symbol>
+  <symbol id="u-aster" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></symbol>
+  <symbol id="u-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+    <header class="nav" data-montagem="topo">
+  <div class="nav__dentro">
+    <a class="nav__marca sel" href="#topo" aria-label="Ítalo Sousa, voltar ao início">
+      <span class="nav__simbolo" data-camada="bloco" aria-hidden="true"><svg class="marca-kairo" viewBox="0 0 100 100" aria-hidden="true"><path d="M19 21H41L49 44V80H37V63L19 45Z M81 21H59L51 44V80H63V63L81 45Z"/></svg></span>
+      <span class="nav__nome" data-camada="texto">ÍTALO<span class="pq">.</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a class="sel" href="#projetos" data-camada="texto">Projetos</a>
+      <a class="sel" href="#design" data-camada="texto">Design</a>
+      <a class="sel" href="#sobre" data-camada="texto">Sobre</a>
+      <a class="sel" href="#trajetoria" data-camada="texto">Trajetória</a>
+      <a class="sel" href="#contato" data-camada="texto">Contato</a>
+    </nav>
+    <a class="nav__cta sel" href="#contato" data-camada="texto"><span>Vamos conversar</span> <svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a>
+  </div>
+</header>
+
+    <main>
+      <!-- Hero (uma tela, escala de cena). Cada bloco com data-camada é uma camada que os agentes montam: quadro (o fundo),
+     titulo, texto (digitado), bloco (caixa que aparece; se tiver camadas dentro, só o fundo e a borda dela) e foto.
+     data-parte divide o hero em montagens separadas no celular, onde ele tem mais de uma tela. -->
+<section class="hero" id="topo" data-montagem="hero">
+  <div class="hero__quadro" data-camada="quadro" aria-hidden="true"></div>
+
+  <div class="hero__a" data-parte>
+    <p class="hero__papel">
+      <span class="hero__papel-1" data-camada="texto">Design · Web · Social media</span>
+      <span class="hero__papel-2" data-camada="texto">Sistemas · Audiovisual</span>
+    </p>
+    <p class="hero__status" data-camada="texto"><i class="ponto" aria-hidden="true"></i>Disponível para novos projetos</p>
+
+    <p class="hero__titulo" data-camada="titulo" aria-hidden="true"><span>PORTFÓLIO</span></p>
+
+    <figure class="hero__foto">
+      <span class="hero__retrato" data-camada="foto" data-ajusta="96,-34"><img src="/portfolio/img/italo-perfil.webp" width="900" height="1140" alt="Ítalo Sousa de perfil, de óculos e camiseta preta, com luz vermelha e azul" fetchpriority="high" decoding="async" /></span>
+    </figure>
+
+    <div class="hero__esq">
+      <h1 class="hero__quem">
+        <span class="hero__ola" data-camada="texto">Olá, eu sou</span>
+        <span class="hero__nome" data-camada="texto">ÍTALO<span class="pq">.</span></span>
+      </h1>
+      <p class="hero__cargo" data-camada="texto">Designer, web<br />&amp; sistemas</p>
+      <p class="hero__texto" data-camada="texto">Desenvolvo experiências digitais de alto nível, unindo identidade visual, design web e tecnologia. Crio sites, plataformas e sistemas interativos com interfaces sofisticadas, funcionalidades inteligentes e foco em performance. Transformo ideias em produtos digitais completos, do conceito à execução.</p>
+      <a class="hero__botao sel" href="#projetos" data-camada="bloco"><span data-camada="texto"><span>Ver projetos</span><svg class="ico" aria-hidden="true"><use href="#u-baixo"/></svg></span></a>
+      <p class="hero__local" data-camada="texto"><svg class="ico" aria-hidden="true"><use href="#u-local"/></svg><span>Remoto · atendo o Brasil inteiro</span></p>
+    </div>
+  </div>
+
+  <div class="hero__dir" data-parte>
+    <p class="hero__lema">
+      <span class="hero__aster anel" data-camada="bloco" aria-hidden="true"><svg class="ico"><use href="#u-aster"/></svg></span>
+      <span data-camada="texto">Cada tarefa repetida.<br />Um agente.</span>
+    </p>
+    <ul class="hero__numeros" data-duplica>
+      <li><strong data-camada="texto">5<span class="mais">+</span></strong><span data-camada="texto">Anos trabalhando<br />com marketing</span></li>
+      <li><strong data-camada="texto">322<span class="mais">+</span></strong><span data-camada="texto">Projetos<br />entregues</span></li>
+    </ul>
+  </div>
+
+  <div class="hero__pe" data-parte>
+    <a class="hero__caso sel" href="#bastidor">
+      <span class="hero__play anel" data-camada="bloco" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span>
+      <span data-camada="texto">Ver um caso por dentro</span>
+      <span class="hero__caso-tipo" data-camada="texto">Agente / WhatsApp</span>
+    </a>
+    <p class="hero__anos" data-camada="texto">Projetos selecionados / 2017–2026</p>
+  </div>
+</section>
+
+      <!-- 01 Projetos: cabeçalho, filtro em abas com busca, três cards (print, número vermelho, nome, categoria/ano) e a
+     faixa das ferramentas. Os cards montam em paralelo; depois um agente testa o filtro. -->
+<section class="secao projetos" id="projetos" data-montagem="projetos" data-reforco="4">
+  <div class="secao__dentro">
+    <div class="secao__topo">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">01 / Projetos selecionados</span>
+        <h2 class="titulo-grot" data-camada="texto" data-ajusta="64,0">Trabalho que roda sozinho<span class="pq">.</span></h2>
+      </div>
+      <a class="link-seta sel" href="#trajetoria" data-camada="texto"><span>Todos os projetos</span> <svg class="ico" aria-hidden="true"><use href="#u-dir"/></svg></a>
+    </div>
+
+    <div class="projetos__barra">
+      <div class="abas filtro" role="group" aria-label="Filtrar projetos" data-teste="1,0">
+        <button class="aba" type="button" data-filtro="todos" aria-pressed="true" data-camada="texto">Todos</button>
+        <button class="aba" type="button" data-filtro="web" aria-pressed="false" data-camada="texto">Web design</button>
+        <button class="aba" type="button" data-filtro="sistemas" aria-pressed="false" data-camada="texto">Sistemas</button>
+        <button class="aba" type="button" data-filtro="videos" aria-pressed="false" data-camada="texto">Vídeos</button>
+      </div>
+      <label class="busca">
+        <svg class="ico" aria-hidden="true"><use href="#u-busca"/></svg>
+        <span class="busca__rotulo" data-camada="texto">Buscar</span>
+        <input class="busca__campo" type="search" placeholder="Nome ou categoria" autocomplete="off" data-camada="bloco" />
+      </label>
+    </div>
+
+    <ul class="projetos__grade" data-duplica>
+      <li class="projeto" data-tipo="web" data-busca="turok tattoo site estúdio tatuagem web design valparaíso">
+        <a class="projeto__link" href="https://italosousadejesuscepmg-cyber.github.io/-site-turok/" data-visor="projetos" data-titulo="Turok Tattoo" data-meta="Web design / Site no ar" data-texto="Site do estúdio de tatuagem Turok, em Valparaíso de Goiás: o estúdio, os artistas, os trabalhos e o agendamento. No vídeo, a navegação pelo site." data-video="video/turok.mp4" data-poster="video/turok.webp" data-link="https://italosousadejesuscepmg-cyber.github.io/-site-turok/" data-link-rotulo="Visitar o site">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/turok.webp" width="1280" height="800" alt="Página inicial do site da Turok Tattoo, com o nome turok em letras gigantes sobre a foto de um tatuador trabalhando" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Site</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">01</strong>
+            <span class="projeto__nome" data-camada="texto">Turok Tattoo</span>
+            <span class="projeto__meta" data-camada="texto">Web design / Site no ar</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="sistemas web" data-busca="apresentação dos sistemas prime site interativo">
+        <a class="projeto__link" href="https://italosousaprime-arch.github.io/apresentacao/" data-visor="projetos" data-titulo="Apresentação dos sistemas" data-meta="Apresentação / 2026" data-texto="Apresentação interativa dos sistemas da Prime Soluções Contábeis, com o vídeo de cada sistema." data-img="img/projetos/apresentacao.webp" data-link="https://italosousaprime-arch.github.io/apresentacao/" data-link-rotulo="Abrir a apresentação">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/apresentacao.webp" width="1280" height="800" alt="Página de abertura da apresentação dos sistemas da Prime, com o título Os sistemas que organizam a operação da Prime" loading="lazy" decoding="async" /><video class="projeto__loop" src="video/apresentacao-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="projeto__etiqueta" data-camada="texto">Site interativo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">02</strong>
+            <span class="projeto__nome" data-camada="texto">Apresentação dos sistemas</span>
+            <span class="projeto__meta" data-camada="texto">Apresentação / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="sistemas videos" data-busca="sistema prime geral gestão equipe departamentos demandas obrigações">
+        <a class="projeto__link" href="video/sistema-prime.mp4" data-visor="projetos" data-titulo="Sistema Prime" data-meta="Sistemas / 2026" data-texto="Sistema de gestão da Prime Soluções Contábeis: equipe, departamentos, demandas e obrigações. Vídeo de apresentação produzido por mim." data-video="video/sistema-prime.mp4" data-poster="video/sistema-prime.webp" data-link="">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/sistema-prime.webp" width="1280" height="800" alt="Tela do Sistema Prime, o sistema de gestão da Prime Soluções Contábeis" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Sistema + vídeo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">03</strong>
+            <span class="projeto__nome" data-camada="texto">Sistema Prime</span>
+            <span class="projeto__meta" data-camada="texto">Sistemas / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="sistemas videos" data-busca="prime recepção sistema empresas solicitações certificados relatórios">
+        <a class="projeto__link" href="video/recepcao.mp4" data-visor="projetos" data-titulo="Prime Recepção" data-meta="Sistemas / 2026" data-texto="Sistema da recepção da Prime: empresas, solicitações, certificados e relatórios. Vídeo de apresentação produzido por mim." data-video="video/recepcao.mp4" data-poster="video/recepcao.webp" data-link="">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/recepcao.webp" width="1280" height="800" alt="Tela do sistema Prime Recepção" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Sistema + vídeo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">04</strong>
+            <span class="projeto__nome" data-camada="texto">Prime Recepção</span>
+            <span class="projeto__meta" data-camada="texto">Sistemas / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="sistemas videos" data-busca="sistema alvará alvarás">
+        <a class="projeto__link" href="video/alvara.mp4" data-visor="projetos" data-titulo="Sistema Alvará" data-meta="Sistemas / 2026" data-texto="Sistema Alvará da Prime Soluções Contábeis. Vídeo de apresentação produzido por mim." data-video="video/alvara.mp4" data-poster="video/alvara.webp" data-link="">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/alvara.webp" width="1280" height="800" alt="Tela do Sistema Alvará" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Sistema + vídeo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">05</strong>
+            <span class="projeto__nome" data-camada="texto">Sistema Alvará</span>
+            <span class="projeto__meta" data-camada="texto">Sistemas / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="sistemas videos" data-busca="lumen apresentações gerador sistema">
+        <a class="projeto__link" href="video/lumen.mp4" data-visor="projetos" data-titulo="Lumen" data-meta="Sistemas / 2026" data-texto="Lumen, sistema que gera apresentações. Vídeo de apresentação produzido por mim." data-video="video/lumen.mp4" data-poster="video/lumen.webp" data-link="">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/lumen.webp" width="1280" height="800" alt="Tela do Lumen, sistema que gera apresentações" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Sistema + vídeo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">06</strong>
+            <span class="projeto__nome" data-camada="texto">Lumen</span>
+            <span class="projeto__meta" data-camada="texto">Sistemas / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="sistemas videos" data-busca="agente de reuniões ia transcrição atas">
+        <a class="projeto__link" href="video/agente.mp4" data-visor="projetos" data-titulo="Agente de Reuniões" data-meta="Sistemas / 2026" data-texto="Agente de Reuniões. Vídeo que mostra o projeto, o processo e o que ainda falta." data-video="video/agente.mp4" data-poster="video/agente.webp" data-link="">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/agente.webp" width="1280" height="800" alt="Tela do Agente de Reuniões" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Sistema + vídeo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">07</strong>
+            <span class="projeto__nome" data-camada="texto">Agente de Reuniões</span>
+            <span class="projeto__meta" data-camada="texto">Sistemas / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+      <li class="projeto" data-tipo="videos" data-busca="portal do cliente onvio tutorial vídeo prime">
+        <a class="projeto__link" href="video/portal-cliente.mp4" data-visor="projetos" data-titulo="Portal do Cliente" data-meta="Vídeo / 2026" data-texto="Tutorial em vídeo do Portal do Cliente para os clientes da Prime: primeiro acesso, como entrar, documentos, guias e prazos e solicitações." data-video="video/portal-cliente.mp4" data-poster="video/portal-cliente.webp" data-link="">
+          <span class="projeto__img" data-camada="foto"><img src="img/projetos/portal-cliente.webp" width="1280" height="800" alt="Quadro do tutorial do Portal do Cliente, com o passo Primeiro acesso" loading="lazy" decoding="async" /><span class="projeto__play" aria-hidden="true"><svg class="ico"><use href="#u-play"/></svg></span></span>
+          <span class="projeto__etiqueta" data-camada="texto">Tutorial em vídeo</span>
+          <span class="projeto__pe" data-camada="bloco">
+            <strong class="projeto__num" data-camada="texto">08</strong>
+            <span class="projeto__nome" data-camada="texto">Portal do Cliente</span>
+            <span class="projeto__meta" data-camada="texto">Vídeo / 2026</span>
+            <svg class="ico projeto__seta" aria-hidden="true"><use href="#u-ne"/></svg>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <p class="projetos__vazio" hidden>Nenhum projeto com esse nome. <button type="button" class="projetos__limpa">Limpar a busca</button></p>
+  </div>
+
+  <!-- ferramentas: faixa que corre sozinha (pausa, setas) e "ver todas" abre a grade com os nomes -->
+  <div class="secao__dentro ferramentas" data-montagem="ferramentas">
+    <div class="ferramentas__topo">
+      <p class="ferramentas__titulo"><span data-camada="texto">Feito com</span><strong data-camada="texto">As ferramentas de sempre.</strong></p>
+      <div class="ferramentas__ctl">
+        <button class="ferramentas__todas" type="button" aria-expanded="false" data-camada="texto"><span class="ferramentas__todas-t">Ver todas (13)</span> <svg class="ico" aria-hidden="true"><use href="#u-mais"/></svg></button>
+        <button class="ferramentas__btn ferramentas__pausa" type="button" aria-label="Pausar a faixa" aria-pressed="false" data-camada="bloco"><svg class="ico" aria-hidden="true"><use href="#u-pausa"/></svg></button>
+        <button class="ferramentas__btn" type="button" aria-label="Voltar" data-passo="-1" data-camada="bloco"><svg class="ico" aria-hidden="true"><use href="#u-esq-v"/></svg></button>
+        <button class="ferramentas__btn" type="button" aria-label="Avançar" data-passo="1" data-camada="bloco"><svg class="ico" aria-hidden="true"><use href="#u-dir-v"/></svg></button>
+      </div>
+    </div>
+    <div class="ferramentas__janela">
+      <ul class="ferramentas__trilho">
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-python"/></svg><span>Python</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-typescript"/></svg><span>TypeScript</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-postgresql"/></svg><span>Postgres</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-n8n"/></svg><span>n8n</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-claude"/></svg><span>Claude</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-photoshop"/></svg><span>Photoshop</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-docker"/></svg><span>Docker</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-supabase"/></svg><span>Supabase</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-fastapi"/></svg><span>FastAPI</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-redis"/></svg><span>Redis</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-langchain"/></svg><span>LangChain</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-nodedotjs"/></svg><span>Node.js</span></li>
+        <li data-camada="bloco"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp API</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Bastidor: do rascunho ao ar. Comparador arrastável entre o wireframe e a tela final; depois de montado, um agente
+     pega a alça e arrasta de um lado para o outro. -->
+<section class="secao bastidor" id="bastidor" data-montagem="bastidor">
+  <div class="secao__dentro bastidor__grade">
+    <div class="bastidor__texto">
+      <span class="secao__rotulo" data-camada="texto">Por baixo do capô</span>
+      <h2 class="titulo-cond bastidor__titulo"><span data-camada="texto">Do rascunho<span class="pq">.</span></span> <span class="vermelho" data-camada="texto">Ao ar.</span></h2>
+      <p class="bastidor__p" data-camada="texto">Uma tela, todas as decisões. Arraste para ver o rascunho em caixas cinza virar o painel que o agente usa hoje.</p>
+      <p class="bastidor__meta"><span data-camada="texto">Balcão Ágil · agente de vendas / 2025</span><span data-camada="texto">Agente · painel · integrações</span></p>
+    </div>
+    <div class="bastidor__peca">
+      <div class="comp" data-camada="foto" data-teste="arraste" data-ajusta="-70,44" style="--p: 50%">
+        <img class="comp__depois" src="/portfolio/img/proj-balcao.webp" width="1600" height="1000" alt="Versão final do painel da Balcão Ágil" loading="lazy" decoding="async" />
+        <div class="comp__antes"><img src="/portfolio/img/wire-balcao.webp" width="1600" height="1000" alt="Rascunho do mesmo painel em caixas cinza" loading="lazy" decoding="async" /></div>
+        <span class="comp__etq comp__etq--antes">Rascunho</span>
+        <span class="comp__etq comp__etq--depois">No ar</span>
+        <span class="comp__alca" aria-hidden="true"><svg class="ico"><use href="#u-esq-v"/></svg><svg class="ico"><use href="#u-dir-v"/></svg></span>
+        <input class="comp__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar o rascunho com a versão no ar" />
+      </div>
+      <p class="comp__legenda"><span data-camada="texto">Arraste para ver o processo</span><span data-camada="texto">Arraste / setas</span></p>
+    </div>
+  </div>
+</section>
+
+      <!-- Design gráfico e social media: galeria em colunas (cada post na proporção original). A lista entre as marcas
+     posts:inicio e posts:fim é gerada por  npm run posts  (ferramentas/preparar_posts.py) a partir de material/posts.
+     O primeiro post nasce do zero e os outros saem de cópias (data-duplica); clicar amplia no visor. -->
+<section class="secao design" id="design" data-montagem="design" data-reforco="3">
+  <div class="secao__dentro">
+    <div class="secao__topo">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">Design gráfico &amp; social media</span>
+        <h2 class="titulo-grot" data-camada="texto" data-ajusta="64,0">Posts e artes<span class="pq">.</span></h2>
+      </div>
+      <span class="design__conta" data-camada="texto">34 peças</span>
+    </div>
+
+    <ul class="design__grade" data-duplica>
+      <!-- posts:inicio -->
+      <li class="post">
+        <a class="post__link" href="img/posts/contabilidade-digital.webp" data-visor="posts" data-img="img/posts/contabilidade-digital.webp" data-largura="1277" data-altura="1595" data-titulo="Prime Soluções Contábeis" data-texto="Post Contabilidade digital: rápido, simples e sem drama, com um computador ilustrado em estilo cartoon">
+          <span class="post__img" data-camada="foto"><img src="img/posts/contabilidade-digital-p.webp" width="640" height="799" alt="Post Contabilidade digital: rápido, simples e sem drama, com um computador ilustrado em estilo cartoon" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/simplifique-sua-rotina.webp" data-visor="posts" data-img="img/posts/simplifique-sua-rotina.webp" data-largura="1284" data-altura="1581" data-titulo="Ciber Cont" data-texto="Post Simplifique sua rotina e veja seus números trabalharem por você, com um homem de terno segurando o celular">
+          <span class="post__img" data-camada="foto"><img src="img/posts/simplifique-sua-rotina-p.webp" width="640" height="788" alt="Post Simplifique sua rotina e veja seus números trabalharem por você, com um homem de terno segurando o celular" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-mostra-tua-forca.webp" data-visor="posts" data-img="img/posts/hash-mostra-tua-forca.webp" data-largura="1280" data-altura="1600" data-titulo="Hash" data-texto="Post Mostra tua força: transmissão ao vivo de Brasil x Marrocos na Hash, com jogadores da seleção">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-mostra-tua-forca-p.webp" width="640" height="800" alt="Post Mostra tua força: transmissão ao vivo de Brasil x Marrocos na Hash, com jogadores da seleção" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/lucro-presumido-vencimentos.webp" data-visor="posts" data-img="img/posts/lucro-presumido-vencimentos.webp" data-largura="1080" data-altura="1440" data-titulo="Prime Soluções Contábeis" data-texto="Post Atenção Lucro Presumido com os vencimentos de IRRF, INSS e FGTS entre moedas douradas">
+          <span class="post__img" data-camada="foto"><img src="img/posts/lucro-presumido-vencimentos-p.webp" width="640" height="853" alt="Post Atenção Lucro Presumido com os vencimentos de IRRF, INSS e FGTS entre moedas douradas" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-copao.webp" data-visor="posts" data-img="img/posts/hash-copao.webp" data-largura="900" data-altura="1600" data-titulo="Hash" data-texto="Story Promoção na Hash: copão de Smirnoff com energético e gelo saborizado">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-copao-p.webp" width="640" height="1138" alt="Story Promoção na Hash: copão de Smirnoff com energético e gelo saborizado" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/o-que-faz-um-contador.webp" data-visor="posts" data-img="img/posts/o-que-faz-um-contador.webp" data-largura="1206" data-altura="1600" data-titulo="Ciber Cont" data-texto="Post O que realmente faz um contador?, com a foto de um profissional trabalhando no notebook">
+          <span class="post__img" data-camada="foto"><img src="img/posts/o-que-faz-um-contador-p.webp" width="640" height="849" alt="Post O que realmente faz um contador?, com a foto de um profissional trabalhando no notebook" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/malha-fina.webp" data-visor="posts" data-img="img/posts/malha-fina.webp" data-largura="1284" data-altura="1591" data-titulo="Prime Soluções Contábeis" data-texto="Post Não caia na malha fina!, com um leão de terno preso numa rede">
+          <span class="post__img" data-camada="foto"><img src="img/posts/malha-fina-p.webp" width="640" height="793" alt="Post Não caia na malha fina!, com um leão de terno preso numa rede" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/mei-das.webp" data-visor="posts" data-img="img/posts/mei-das.webp" data-largura="2160" data-altura="2700" data-titulo="Prime Soluções Contábeis" data-texto="Post Atenção você que é do Simples Nacional ou MEI, sobre o vencimento do DAS">
+          <span class="post__img" data-camada="foto"><img src="img/posts/mei-das-p.webp" width="640" height="800" alt="Post Atenção você que é do Simples Nacional ou MEI, sobre o vencimento do DAS" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/copa-brasil-noruega.webp" data-visor="posts" data-img="img/posts/copa-brasil-noruega.webp" data-largura="1080" data-altura="1440" data-titulo="" data-texto="Post Copa do Mundo 2026: Brasil x Noruega, domingo 05/07 às 17h, com jogadores da seleção">
+          <span class="post__img" data-camada="foto"><img src="img/posts/copa-brasil-noruega-p.webp" width="640" height="853" alt="Post Copa do Mundo 2026: Brasil x Noruega, domingo 05/07 às 17h, com jogadores da seleção" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/supervendas-padaria.webp" data-visor="posts" data-img="img/posts/supervendas-padaria.webp" data-largura="1284" data-altura="1600" data-titulo="Supervendas" data-texto="Encarte Ofertas da Padaria do Supervendas com preços de queijo, tapioca, salgados e pão de queijo">
+          <span class="post__img" data-camada="foto"><img src="img/posts/supervendas-padaria-p.webp" width="640" height="798" alt="Encarte Ofertas da Padaria do Supervendas com preços de queijo, tapioca, salgados e pão de queijo" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/chucky-imposto.webp" data-visor="posts" data-img="img/posts/chucky-imposto.webp" data-largura="1284" data-altura="1273" data-titulo="Prime Soluções Contábeis" data-texto="Post de Halloween em que o boneco assustado ilustra o medo do leão do imposto">
+          <span class="post__img" data-camada="foto"><img src="img/posts/chucky-imposto-p.webp" width="640" height="635" alt="Post de Halloween em que o boneco assustado ilustra o medo do leão do imposto" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/nissan-kait-taxa-zero.webp" data-visor="posts" data-img="img/posts/nissan-kait-taxa-zero.webp" data-largura="1284" data-altura="1600" data-titulo="Saga Nissan" data-texto="Post Momento KV Nissan: taxa zero e até 115% da tabela FIPE no usado, com o Nissan Kait branco">
+          <span class="post__img" data-camada="foto"><img src="img/posts/nissan-kait-taxa-zero-p.webp" width="640" height="798" alt="Post Momento KV Nissan: taxa zero e até 115% da tabela FIPE no usado, com o Nissan Kait branco" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/crescer-com-contabilidade.webp" data-visor="posts" data-img="img/posts/crescer-com-contabilidade.webp" data-largura="2160" data-altura="2700" data-titulo="Ciber Cont" data-texto="Post Crescer começa com boa contabilidade, com uma equipe reunida no escritório">
+          <span class="post__img" data-camada="foto"><img src="img/posts/crescer-com-contabilidade-p.webp" width="640" height="800" alt="Post Crescer começa com boa contabilidade, com uma equipe reunida no escritório" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/mostra-tua-forca-brasil.webp" data-visor="posts" data-img="img/posts/mostra-tua-forca-brasil.webp" data-largura="1600" data-altura="1600" data-titulo="Prime Soluções Contábeis" data-texto="Post Mostra tua força, Brasil!, com jogadores da seleção comemorando">
+          <span class="post__img" data-camada="foto"><img src="img/posts/mostra-tua-forca-brasil-p.webp" width="640" height="640" alt="Post Mostra tua força, Brasil!, com jogadores da seleção comemorando" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-copao-whisky.webp" data-visor="posts" data-img="img/posts/hash-copao-whisky.webp" data-largura="900" data-altura="1600" data-titulo="Hash" data-texto="Story Copão de whisky Old Parr por R$ 9,99 na Hash">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-copao-whisky-p.webp" width="640" height="1138" alt="Story Copão de whisky Old Parr por R$ 9,99 na Hash" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/assessoria-mei.webp" data-visor="posts" data-img="img/posts/assessoria-mei.webp" data-largura="1284" data-altura="1297" data-titulo="" data-texto="Post Assessoria contábil especial para MEI, com o retrato de um profissional e o botão Fale conosco">
+          <span class="post__img" data-camada="foto"><img src="img/posts/assessoria-mei-p.webp" width="640" height="646" alt="Post Assessoria contábil especial para MEI, com o retrato de um profissional e o botão Fale conosco" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-narguile.webp" data-visor="posts" data-img="img/posts/hash-narguile.webp" data-largura="900" data-altura="1600" data-titulo="Hash" data-texto="Story Promoção na Hash: narguilé por apenas R$ 6,99">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-narguile-p.webp" width="640" height="1138" alt="Story Promoção na Hash: narguilé por apenas R$ 6,99" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/lucro-presumido-irrf.webp" data-visor="posts" data-img="img/posts/lucro-presumido-irrf.webp" data-largura="1300" data-altura="1300" data-titulo="Prime Soluções Contábeis" data-texto="Post de alerta do Lucro Presumido sobre os vencimentos de IRRF, INSS e FGTS">
+          <span class="post__img" data-camada="foto"><img src="img/posts/lucro-presumido-irrf-p.webp" width="640" height="640" alt="Post de alerta do Lucro Presumido sobre os vencimentos de IRRF, INSS e FGTS" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/bloquinho-de-ofertas.webp" data-visor="posts" data-img="img/posts/bloquinho-de-ofertas.webp" data-largura="1284" data-altura="1542" data-titulo="Saga Nissan" data-texto="Post Bloquinho de Ofertas com o Nissan Kait Sense Plus por R$ 125.590">
+          <span class="post__img" data-camada="foto"><img src="img/posts/bloquinho-de-ofertas-p.webp" width="640" height="769" alt="Post Bloquinho de Ofertas com o Nissan Kait Sense Plus por R$ 125.590" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/natal-contabilidade.webp" data-visor="posts" data-img="img/posts/natal-contabilidade.webp" data-largura="1277" data-altura="1553" data-titulo="Prime Soluções Contábeis" data-texto="Post de Natal: neste Natal, cuide da sua contabilidade, com o Papai Noel segurando um presente">
+          <span class="post__img" data-camada="foto"><img src="img/posts/natal-contabilidade-p.webp" width="640" height="778" alt="Post de Natal: neste Natal, cuide da sua contabilidade, com o Papai Noel segurando um presente" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-brasil-haiti.webp" data-visor="posts" data-img="img/posts/hash-brasil-haiti.webp" data-largura="1080" data-altura="1440" data-titulo="Hash" data-texto="Post Brasil vs. Haiti, sexta 19 de junho às 21h30, com a taça da Copa e jogadores da seleção">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-brasil-haiti-p.webp" width="640" height="853" alt="Post Brasil vs. Haiti, sexta 19 de junho às 21h30, com a taça da Copa e jogadores da seleção" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-acai.webp" data-visor="posts" data-img="img/posts/hash-acai.webp" data-largura="900" data-altura="1600" data-titulo="Hash" data-texto="Story Agora temos açaí na Hash, com um copo de açaí com morango e banana">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-acai-p.webp" width="640" height="1138" alt="Story Agora temos açaí na Hash, com um copo de açaí com morango e banana" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/mei-obrigacoes.webp" data-visor="posts" data-img="img/posts/mei-obrigacoes.webp" data-largura="2160" data-altura="2700" data-titulo="Prime Soluções Contábeis" data-texto="Post MEI: como regularizar suas obrigações fiscais, com uma profissional segurando um documento">
+          <span class="post__img" data-camada="foto"><img src="img/posts/mei-obrigacoes-p.webp" width="640" height="800" alt="Post MEI: como regularizar suas obrigações fiscais, com uma profissional segurando um documento" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/acai-no-copo.webp" data-visor="posts" data-img="img/posts/acai-no-copo.webp" data-largura="1130" data-altura="1600" data-titulo="" data-texto="Cardápio Açaí no copo com tamanhos, preços e adicionais">
+          <span class="post__img" data-camada="foto"><img src="img/posts/acai-no-copo-p.webp" width="640" height="906" alt="Cardápio Açaí no copo com tamanhos, preços e adicionais" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/fazer-o-dinheiro-durar.webp" data-visor="posts" data-img="img/posts/fazer-o-dinheiro-durar.webp" data-largura="1212" data-altura="1600" data-titulo="Ciber Cont" data-texto="Post Você foca em ganhar dinheiro, nós focamos em fazer ele durar">
+          <span class="post__img" data-camada="foto"><img src="img/posts/fazer-o-dinheiro-durar-p.webp" width="640" height="845" alt="Post Você foca em ganhar dinheiro, nós focamos em fazer ele durar" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/lucro-presumido-pis-cofins.webp" data-visor="posts" data-img="img/posts/lucro-presumido-pis-cofins.webp" data-largura="1300" data-altura="1300" data-titulo="Prime Soluções Contábeis" data-texto="Post Atenção Lucro Presumido sobre o vencimento de PIS e COFINS, com uma nota de dinheiro ilustrada">
+          <span class="post__img" data-camada="foto"><img src="img/posts/lucro-presumido-pis-cofins-p.webp" width="640" height="640" alt="Post Atenção Lucro Presumido sobre o vencimento de PIS e COFINS, com uma nota de dinheiro ilustrada" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-ultimo-amistoso.webp" data-visor="posts" data-img="img/posts/hash-ultimo-amistoso.webp" data-largura="900" data-altura="1600" data-titulo="Hash" data-texto="Story Último amistoso rumo à Copa: Brasil x Haiti, 19 de junho às 21h30, assista com a gente">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-ultimo-amistoso-p.webp" width="640" height="1138" alt="Story Último amistoso rumo à Copa: Brasil x Haiti, 19 de junho às 21h30, assista com a gente" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/abrir-empresa-terror.webp" data-visor="posts" data-img="img/posts/abrir-empresa-terror.webp" data-largura="1284" data-altura="1279" data-titulo="Prime Soluções Contábeis" data-texto="Post de Halloween: abrir empresa não precisa ser um filme de terror, com uma casa assombrada e fantasmas">
+          <span class="post__img" data-camada="foto"><img src="img/posts/abrir-empresa-terror-p.webp" width="640" height="638" alt="Post de Halloween: abrir empresa não precisa ser um filme de terror, com uma casa assombrada e fantasmas" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/contador-de-confianca.webp" data-visor="posts" data-img="img/posts/contador-de-confianca.webp" data-largura="2160" data-altura="2700" data-titulo="Prime Soluções Contábeis" data-texto="Post Seu contador de confiança, sem burocracia, com uma profissional de terno">
+          <span class="post__img" data-camada="foto"><img src="img/posts/contador-de-confianca-p.webp" width="640" height="800" alt="Post Seu contador de confiança, sem burocracia, com uma profissional de terno" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/pesadelo-receita.webp" data-visor="posts" data-img="img/posts/pesadelo-receita.webp" data-largura="1284" data-altura="1276" data-titulo="Ciber Cont" data-texto="Post de Halloween: o pesadelo começa quando você esquece o prazo da Receita">
+          <span class="post__img" data-camada="foto"><img src="img/posts/pesadelo-receita-p.webp" width="640" height="636" alt="Post de Halloween: o pesadelo começa quando você esquece o prazo da Receita" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/lucro-real-vencimentos.webp" data-visor="posts" data-img="img/posts/lucro-real-vencimentos.webp" data-largura="1300" data-altura="1300" data-titulo="Prime Soluções Contábeis" data-texto="Post de alerta do Lucro Real sobre os vencimentos de IRRF, INSS, FGTS, PIS e COFINS">
+          <span class="post__img" data-camada="foto"><img src="img/posts/lucro-real-vencimentos-p.webp" width="640" height="640" alt="Post de alerta do Lucro Real sobre os vencimentos de IRRF, INSS, FGTS, PIS e COFINS" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/parceiro-empreendedor.webp" data-visor="posts" data-img="img/posts/parceiro-empreendedor.webp" data-largura="1284" data-altura="1596" data-titulo="Prime Soluções Contábeis" data-texto="Post Seu parceiro na jornada empreendedora, com um homem comemorando de braços erguidos">
+          <span class="post__img" data-camada="foto"><img src="img/posts/parceiro-empreendedor-p.webp" width="640" height="796" alt="Post Seu parceiro na jornada empreendedora, com um homem comemorando de braços erguidos" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/hash-brasil-escocia.webp" data-visor="posts" data-img="img/posts/hash-brasil-escocia.webp" data-largura="1080" data-altura="1440" data-titulo="Hash" data-texto="Post Copa do Mundo 2026: Brasil x Escócia, quarta 24/06 às 19h, com jogadores da seleção">
+          <span class="post__img" data-camada="foto"><img src="img/posts/hash-brasil-escocia-p.webp" width="640" height="853" alt="Post Copa do Mundo 2026: Brasil x Escócia, quarta 24/06 às 19h, com jogadores da seleção" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <li class="post">
+        <a class="post__link" href="img/posts/parcelamentos.webp" data-visor="posts" data-img="img/posts/parcelamentos.webp" data-largura="1080" data-altura="1440" data-titulo="Prime Soluções Contábeis" data-texto="Post Vencimentos do parcelamento federal e do parcelamento estadual">
+          <span class="post__img" data-camada="foto"><img src="img/posts/parcelamentos-p.webp" width="640" height="853" alt="Post Vencimentos do parcelamento federal e do parcelamento estadual" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+      <!-- posts:fim -->
+    </ul>
+  </div>
+</section>
+
+      <!-- 02 Sobre: título condensado com a bio ao lado; embaixo, três colunas com fio entre elas: formação e serviços,
+     o processo em cinco passos (linha do tempo vermelha) e o card vermelho com a frase e a assinatura. -->
+<section class="secao sobre" id="sobre" data-montagem="sobre" data-reforco="4">
+  <div class="secao__dentro">
+    <div class="sobre__topo">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">02 / Por trás do código</span>
+        <h2 class="titulo-cond"><span data-camada="texto">Mais que código<span class="pq">.</span></span><br /><span data-camada="texto">Sistemas que <span class="vermelho">trabalham.</span></span></h2>
+      </div>
+      <p class="sobre__bio" data-camada="texto">Sou o Ítalo, designer e desenvolvedor. Há mais de cinco anos trabalho com marketing, criando posts e artes para redes sociais, identidade visual e sites. Hoje também desenvolvo sistemas sob medida e produzo os vídeos que apresentam cada um deles. Cuido do projeto do começo ao fim: da ideia e do visual até o site ou o sistema funcionando.</p>
+    </div>
+
+    <div class="sobre__grade">
+      <div class="sobre__col">
+        <h3 class="sobre__h3" data-camada="texto">Experiência &amp; especialidade</h3>
+        <p class="sobre__sub" data-camada="texto">Experiência</p>
+        <ul class="sobre__lista">
+          <li><strong data-camada="texto">Marketing e design gráfico</strong><span class="sobre__ano" data-camada="texto">5+ anos</span><span class="sobre__desc" data-camada="texto">Posts, artes e identidade visual para redes sociais.</span></li>
+          <li><strong data-camada="texto">Web design e sistemas</strong><span class="sobre__ano" data-camada="texto">Atual</span><span class="sobre__desc" data-camada="texto">Sites, sistemas sob medida e vídeos de apresentação.</span></li>
+        </ul>
+        <p class="sobre__sub" data-camada="texto">Serviços &amp; ferramentas</p>
+        <ul class="tags" data-duplica>
+          <li data-camada="texto">Design gráfico</li>
+          <li data-camada="texto">Social media</li>
+          <li data-camada="texto">Identidade visual</li>
+          <li data-camada="texto">Web design</li>
+          <li data-camada="texto">Sistemas</li>
+          <li data-camada="texto">Vídeos de apresentação</li>
+        </ul>
+        <ul class="sobre__icones" aria-label="Ferramentas">
+          <li data-camada="bloco"><svg role="img" aria-label="Photoshop"><use href="#i-photoshop"/></svg></li>
+          <li data-camada="bloco"><svg role="img" aria-label="Python"><use href="#i-python"/></svg></li>
+          <li data-camada="bloco"><svg role="img" aria-label="TypeScript"><use href="#i-typescript"/></svg></li>
+          <li data-camada="bloco"><svg role="img" aria-label="Postgres"><use href="#i-postgresql"/></svg></li>
+          <li data-camada="bloco"><svg role="img" aria-label="n8n"><use href="#i-n8n"/></svg></li>
+          <li data-camada="bloco"><svg role="img" aria-label="Claude"><use href="#i-claude"/></svg></li>
+                  </ul>
+      </div>
+
+      <div class="sobre__col">
+        <h3 class="sobre__h3" data-camada="texto">Da ideia ao ar</h3>
+        <ol class="passos" data-duplica>
+          <li class="passo"><span class="passo__n" data-camada="texto">01</span><i class="passo__anel" data-camada="bloco" aria-hidden="true"></i><div><strong data-camada="texto">Briefing</strong><p data-camada="texto">Entendo a marca, o público e o que o projeto precisa resolver.</p></div></li>
+          <li class="passo"><span class="passo__n" data-camada="texto">02</span><i class="passo__anel" data-camada="bloco" aria-hidden="true"></i><div><strong data-camada="texto">Conceito</strong><p data-camada="texto">Referências, identidade visual e a estrutura de cada tela ou post.</p></div></li>
+          <li class="passo"><span class="passo__n" data-camada="texto">03</span><i class="passo__anel" data-camada="bloco" aria-hidden="true"></i><div><strong data-camada="texto">Protótipo</strong><p data-camada="texto">Layout e primeiras peças para você aprovar antes da produção.</p></div></li>
+          <li class="passo"><span class="passo__n" data-camada="texto">04</span><i class="passo__anel" data-camada="bloco" aria-hidden="true"></i><div><strong data-camada="texto">Produção</strong><p data-camada="texto">Artes, site ou sistema completos, testados no computador e no celular.</p></div></li>
+          <li class="passo"><span class="passo__n" data-camada="texto">05</span><i class="passo__anel" data-camada="bloco" aria-hidden="true"></i><div><strong data-camada="texto">No ar</strong><p data-camada="texto">Publico, apresento em vídeo e ajusto o que for preciso.</p></div></li>
+        </ol>
+      </div>
+
+      <figure class="sobre__card" data-camada="bloco">
+        <span class="sobre__aspas" data-camada="texto" aria-hidden="true">“</span>
+        <blockquote class="sobre__frase"><span data-camada="texto">Design bom é o que faz a sua marca</span> <span class="sobre__frase-2" data-camada="texto">ser lembrada.</span></blockquote>
+        <figcaption class="sobre__assina" data-camada="texto" data-ajusta="46,-22">Ítalo</figcaption>
+        <p class="sobre__card-pe" data-camada="texto">Vamos tirar a sua ideia<br />do papel.</p>
+        <svg class="ico sobre__aster" data-camada="bloco" aria-hidden="true"><use href="#u-aster"/></svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+      <!-- 03 Trajetória: experiência em sanfona (uma aberta por vez; ano em vermelho na aberta) e, ao lado, os marcos. Depois
+     de montada, um agente abre a segunda e volta para a primeira. -->
+<section class="secao trajetoria" id="trajetoria" data-montagem="trajetoria" data-reforco="2">
+  <div class="secao__dentro">
+    <div class="secao__topo">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">03 / Trajetória</span>
+        <h2 class="titulo-grot" data-camada="texto" data-ajusta="0,34">Sempre criando. Sempre no ar<span class="pq">.</span></h2>
+      </div>
+      <p class="trajetoria__lado" data-camada="texto">Experiência &amp; marcos</p>
+    </div>
+
+    <div class="trajetoria__grade">
+      <ul class="sanfona" data-teste="1,0">
+        <li class="sanfona__item">
+          <button class="sanfona__cab" type="button" aria-expanded="true" aria-controls="exp-1" data-camada="bloco">
+            <span class="sanfona__ano" data-camada="texto">Hoje</span>
+            <span class="sanfona__quem"><strong data-camada="texto">Sistemas e audiovisual</strong><span data-camada="texto">Prime Soluções Contábeis</span></span>
+            <i class="sanfona__sinal" aria-hidden="true"></i>
+          </button>
+          <div class="sanfona__corpo" id="exp-1"><p data-camada="texto">Sistema Prime, Prime Recepção, Sistema Alvará, Lumen e Agente de Reuniões, com o vídeo e a apresentação de cada um.</p></div>
+        </li>
+        <li class="sanfona__item">
+          <button class="sanfona__cab" type="button" aria-expanded="false" aria-controls="exp-2" data-camada="bloco">
+            <span class="sanfona__ano" data-camada="texto">Hoje</span>
+            <span class="sanfona__quem"><strong data-camada="texto">Design gráfico e social media</strong><span data-camada="texto">Prime Soluções Contábeis</span></span>
+            <i class="sanfona__sinal" aria-hidden="true"></i>
+          </button>
+          <div class="sanfona__corpo" id="exp-2" hidden><p>Posts de vencimentos, datas comemorativas e campanhas para as redes sociais do escritório.</p></div>
+        </li>
+        <li class="sanfona__item">
+          <button class="sanfona__cab" type="button" aria-expanded="false" aria-controls="exp-3" data-camada="bloco">
+            <span class="sanfona__ano" data-camada="texto">5+ anos</span>
+            <span class="sanfona__quem"><strong data-camada="texto">Designer e web designer</strong><span data-camada="texto">Independente</span></span>
+            <i class="sanfona__sinal" aria-hidden="true"></i>
+          </button>
+          <div class="sanfona__corpo" id="exp-3" hidden><p>Artes e campanhas para Ciber Cont, Hash, Supervendas e Saga Nissan, e o site da Turok Tattoo.</p></div>
+        </li>
+      </ul>
+
+      <div class="marcos">
+        <span class="secao__rotulo" data-camada="texto">Alguns marcos</span>
+        <p class="titulo-cond marcos__titulo"><span data-camada="texto">No ar<span class="pq">.</span></span><br /><span class="vermelho" data-camada="texto">Em uso.</span></p>
+        <ul class="marcos__lista" data-duplica>
+          <li><a class="marco sel" href="#projetos"><span class="marco__n" data-camada="texto">01</span><span class="marco__nome"><strong data-camada="texto">Turok Tattoo</strong><span data-camada="texto">Web design · site no ar</span></span><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+          <li><a class="marco sel" href="#projetos"><span class="marco__n" data-camada="texto">02</span><span class="marco__nome"><strong data-camada="texto">Sistema Prime</strong><span data-camada="texto">Sistemas · 2026</span></span><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+          <li><a class="marco sel" href="#projetos"><span class="marco__n" data-camada="texto">03</span><span class="marco__nome"><strong data-camada="texto">Apresentação dos sistemas</strong><span data-camada="texto">Apresentação · 2026</span></span><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- 04 Contato: o fecho. Título e chamada à esquerda, canais no meio, o card inclinado do replay à direita (o play monta
+     a página de novo; sem os agentes, SEM_AGENTES no index.html, o card fala do site sob medida e a seta leva aos
+     projetos: os data-com-agentes saem e os data-sem-agentes entram, contato.css); embaixo, o formulário em sanfona e o rodapé. Quando termina de montar (data-fecho), os agentes
+     entram numa fila que passeia solta pela tela, longe da copy. -->
+<section class="secao contato" id="contato" data-montagem="contato" data-reforco="1" data-fecho>
+  <div class="contato__quadro" data-camada="quadro" aria-hidden="true"></div>
+  <div class="secao__dentro">
+    <div class="contato__grade">
+      <div class="contato__chamada">
+        <span class="secao__rotulo" data-camada="texto">04 / Seu próximo projeto</span>
+        <h2 class="titulo-cond contato__titulo"><span data-camada="texto" data-ajusta="-52,0">Me conta o que</span><br /><span data-camada="texto">se repete<span class="pq">.</span></span></h2>
+        <p class="contato__texto" data-camada="texto">Respondo em até um dia útil com um diagnóstico: o que dá para automatizar, em quanto tempo e quanto custa.</p>
+        <a class="contato__cta" href="mailto:sousadejesus00@gmail.com?subject=Projeto">
+          <span class="anel" data-camada="bloco" aria-hidden="true"><svg class="ico"><use href="#u-ne"/></svg></span>
+          <span data-camada="texto">Começar uma conversa</span>
+        </a>
+      </div>
+
+      <ul class="contato__canais" data-duplica>
+        <li><a class="canal" href="mailto:sousadejesus00@gmail.com"><span class="anel" data-camada="bloco" aria-hidden="true"><svg class="ico"><use href="#u-email"/></svg></span><span class="canal__txt"><span data-camada="texto">E-mail</span><strong data-camada="texto">sousadejesus00@gmail.com</strong></span><svg class="ico canal__seta" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><a class="canal" href="https://wa.me/5561992412046" target="_blank" rel="noopener"><span class="anel" data-camada="bloco" aria-hidden="true"><svg class="ico"><use href="#u-zap"/></svg></span><span class="canal__txt"><span data-camada="texto">WhatsApp</span><strong data-camada="texto">(61) 99241-2046</strong></span><svg class="ico canal__seta" aria-hidden="true"><use href="#u-ne"/></svg></a></li>
+        <li><p class="canal"><span class="anel" data-camada="bloco" aria-hidden="true"><svg class="ico"><use href="#u-local"/></svg></span><span class="canal__txt"><span data-camada="texto">Onde</span><strong data-camada="texto">Remoto, o Brasil inteiro</strong></span></p></li>
+      </ul>
+
+      <figure class="replay" data-alvo>
+        <div class="replay__card" data-camada="bloco">
+          <span class="replay__marca" data-camada="texto">Ítalo Sousa</span>
+          <span class="replay__tipo" data-camada="texto" data-com-agentes>Replay</span>
+          <span class="replay__tipo" data-sem-agentes>No ar</span>
+          <p class="replay__grande" data-com-agentes><span data-camada="texto">Montada</span><br /><span class="vermelho" data-camada="texto">ao vivo.</span></p>
+          <p class="replay__grande" data-sem-agentes><span>Sob medida</span><br /><span class="vermelho">e no ar.</span></p>
+          <button class="replay__play" type="button" aria-label="Montar a página de novo" data-camada="bloco" data-com-agentes><svg class="ico" aria-hidden="true"><use href="#u-play"/></svg></button>
+          <a class="replay__play" href="#projetos" aria-label="Ver os projetos" data-sem-agentes><svg class="ico" aria-hidden="true"><use href="#u-ne"/></svg></a>
+        </div>
+        <figcaption class="replay__legenda" data-camada="texto" data-com-agentes>Esta página · montada por agentes</figcaption>
+        <figcaption class="replay__legenda" data-sem-agentes>Esta página · feita sob medida</figcaption>
+      </figure>
+    </div>
+
+    <details class="form">
+      <summary class="form__cab"><span data-camada="texto">Me conta do seu projeto</span><i class="sanfona__sinal" aria-hidden="true"></i></summary>
+      <form class="form__corpo" action="mailto:sousadejesus00@gmail.com" method="post" enctype="text/plain">
+        <label><span>Nome</span><input name="nome" type="text" autocomplete="name" required /></label>
+        <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label class="form__largo"><span>Qual é o seu projeto?</span><textarea name="tarefa" rows="3" required></textarea></label>
+        <button class="form__enviar" type="submit">Mandar <svg class="ico" aria-hidden="true"><use href="#u-dir"/></svg></button>
+      </form>
+    </details>
+  </div>
+
+  <footer class="rodape">
+    <a class="rodape__marca sel" href="#topo" data-camada="texto">ÍTALO<span class="pq">.</span></a>
+    <p class="rodape__texto" data-camada="texto">© 2026 Ítalo Sousa · Design bom é o que faz a sua marca ser lembrada.</p>
+    <ul class="rodape__links">
+      <li><a class="sel" href="https://wa.me/5561992412046" target="_blank" rel="noopener" aria-label="WhatsApp" data-camada="bloco"><svg class="ico" aria-hidden="true"><use href="#u-zap"/></svg></a></li>
+      <li><a class="sel" href="mailto:sousadejesus00@gmail.com" aria-label="E-mail" data-camada="bloco"><svg class="ico" aria-hidden="true"><use href="#u-email"/></svg></a></li>
+      <li><a class="sel" href="#topo" aria-label="Voltar ao topo" data-camada="bloco"><svg class="ico" aria-hidden="true"><use href="#u-topo"/></svg></a></li>
+    </ul>
+  </footer>
+  <p class="sr-only" aria-live="polite" data-aviso></p>
+</section>
+
+    </main>
+    <!-- Barra dos agentes: fixa no pé. Escaneando → contagem de camadas montadas; Tour rola a página sozinho montando
+     cada seção; a velocidade troca entre 1×, 2× e 4×; o último botão monta tudo de novo. -->
+<div class="barra" data-estado="escaneando" role="group" aria-label="Agentes montando a página">
+  <div class="barra__scan" aria-hidden="true">
+    <span>Escaneando a página…</span>
+    <i class="barra__trilho"><i></i></i>
+  </div>
+  <div class="barra__info">
+    <span class="barra__avatares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="barra__agentes"><b>18</b> agentes</span>
+    <span class="barra__camadas"><b class="barra__feitas">0</b> / <span class="barra__total">0</span><span class="barra__palavra"> camadas</span></span>
+    <span class="barra__fim"><span class="barra__palavra">Montada por </span><b class="barra__fim-n">18</b> agentes em <b class="barra__fim-t">0 s</b></span>
+    <i class="barra__trilho barra__progresso" aria-hidden="true"><i></i></i>
+  </div>
+  <span class="barra__acoes">
+    <button class="barra__btn barra__tour" type="button" aria-pressed="false">Tour</button>
+    <button class="barra__btn barra__vel" type="button" aria-label="Velocidade dos agentes: 1×">1×</button>
+    <button class="barra__btn barra__refaz" type="button" aria-label="Montar a página de novo">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 10.4a5.6 5.6 0 1 1-1.7-4.6" /><path d="M14.4 2.9v3.4H11" /></svg>
+    </button>
+  </span>
+</div>
+
+  </body>
+</html>
